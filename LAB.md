@@ -88,7 +88,9 @@ You are now "the server", from anywhere in the world, until the credentials expi
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
 ```
 
-If you skip this, every later `aws` command in that shell runs as the server's role instead of as you.
+> **Note** **Why unset?** The AWS CLI uses these environment variables **before** your own login (`aws configure`). While they are set, every `aws` command in that terminal runs as the server's role, not as you: later steps fail with `AccessDenied` (or `ExpiredToken` after a few hours), and so does `./teardown.sh`. `unset` removes them, so the CLI goes back to your user: check with `aws sts get-caller-identity`. It does **not** cancel the keys: a copy stolen by someone else keeps working until it expires.
+>
+> **And the session token?** A role's keys are temporary, so they come in three parts. The key ID and secret alone are rejected: AWS also needs the `Token`, as `AWS_SESSION_TOKEN`.
 
 > **Think** What could the attacker do with the role as it was created (`AmazonS3ReadOnlyAccess`)? What if the developers had given the role `AdministratorAccess` "to make it work"?
 
