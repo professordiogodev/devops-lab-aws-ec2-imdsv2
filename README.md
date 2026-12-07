@@ -65,6 +65,8 @@ A security test broke into a Clippy server with one request: the app fetches any
 ./setup.sh
 ```
 
+Run it **without** `sudo`.
+
 Clippy installs itself in a minute or two (`http://<ip>/healthz`).
 
 > [!NOTE]

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Launches the server "the way it was launched that day". Run once: ./setup.sh
 set -u
+if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then echo "Run this without sudo: ./setup.sh (with sudo, the files it creates belong to root)." >&2; exit 1; fi
 cd "$(dirname "$0")"
 STUDENT=$(bash .lab/handle.sh) || exit 1
 echo "Your handle (from your IAM user name): $STUDENT"

@@ -42,6 +42,8 @@ A security test broke into a Clippy server with one request: the app fetches any
 ./setup.sh
 ```
 
+Run it **without** `sudo`.
+
 Clippy installs itself in a minute or two (`http://<ip>/healthz`).
 
 > **Note** Everyone on the course shares one AWS account, so the script adds **your handle** (your IAM user name, shortened) to every name and tag: the key pair, the role and the security group are all called `...-<handle>`. It prints your handle first. Never touch resources that carry someone else's.
